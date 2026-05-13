@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Relationship</title>
+</head>
+<body>
+
+    <h1>Student Courses</h1>
+
+    <form method="POST">
+
+        <input type="text"
+        name="student"
+        placeholder="Student name">
+
+        <br><br>
+
+        <input type="text"
+        name="course"
+        placeholder="Course title">
+
+        <br><br>
+
+        <button type="submit">
+            Save
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% for student in students %}
+
+        <h2>{{ student.name }}</h2>
+
+        {% for course in student.courses %}
+
+            <p>{{ course.title }}</p>
+
+        {% endfor %}
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
